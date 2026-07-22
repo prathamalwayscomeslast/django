@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Management</title>
+</head>
+<body>
+
+<h1>Hospital Management</h1>
+
+<a href="{% url 'add' %}">Add</a> |
+<a href="{% url 'welcome' %}">Welcome</a>
+
+<hr>
+
+<form method="GET">
+    <input type="text" name="search" placeholder="Search by Name">
+    <button type="submit">Search</button>
+</form>
+
+<br>
+
+<table border="1">
+
+    <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Disease</th>
+        <th>Doctor</th>
+        <th>Actions</th>
+    </tr>
+
+    {% if patients %}
+
+    {% for patient in patients %}
+
+    <tr>
+
+        <td>{{ patient.name }}</td>
+        <td>{{ patient.age }}</td>
+        <td>{{ patient.disease }}</td>
+        <td>{{ patient.doctor }}</td>
+
+        <td>
+
+            <a href="{% url 'edit' patient.id %}">Edit</a>
+
+            <a href="{% url 'delete' patient.id %}">Delete</a>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+    {% else %}
+
+    <tr>
+
+        <td colspan="5">
+
+            No Data Found
+
+        </td>
+
+    </tr>
+
+    {% endif %}
+
+</table>
+
+</body>
+</html>
